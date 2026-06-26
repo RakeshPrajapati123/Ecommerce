@@ -22,23 +22,25 @@
 
                     <h5>{{ $product->name }}</h5>
 
-                    <p>₹{{ $product->description }}</p>
+                    <p>{{ $product->description }}</p>
 
                     <p>₹{{ $product->price }}</p>
 
-                    <a href="{{ route('products.show', $product->id) }}"
-                        class="btn btn-primary btn-sm-1">
-                        View
-                    </a>
+                    <div class="d-flex gap-2">
+                <a href="{{ route('products.show', $product->id) }}"
+                   class="btn btn-primary btn-sm">
+                    View
+                </a>
 
-                    <form action="{{ route('cart.add', $product->id) }}" method="POST">
-                        @csrf
-
-                        <button type="submit" class="btn btn-success btn-sm">
-                            Add to Cart
-                        </button>
-                    </form>
-
+                <form action="{{ route('cart.add', $product->id) }}"
+                      method="POST"
+                      class="m-0">
+                    @csrf
+                    <button type="submit" class="btn btn-success btn-sm">
+                        Add to Cart
+                    </button>
+                </form>
+            </div>
                 </div>
 
             </div>
